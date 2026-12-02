@@ -14,7 +14,8 @@ const RECIPES = [
       "120 ml cream",
       "40 g parmesan"
     ],
-    "instructions": "Boil pasta as directed. Sauté garlic in a little oil, add cream and parmesan, then toss with drained pasta."
+    "instructions": "Boil pasta as directed. Sauté garlic in a little oil, add cream and parmesan, then toss with drained pasta.",
+    "photoQuery": "creamy garlic pasta"
   },
   {
     "id": "local-2",
@@ -31,7 +32,8 @@ const RECIPES = [
       "1 tbsp honey",
       "1 cup cooked rice"
     ],
-    "instructions": "Dice chicken and cook in a skillet to 165°F. Add honey and soy sauce and simmer briefly. Serve over rice."
+    "instructions": "Dice chicken and cook in a skillet to 165°F. Add honey and soy sauce and simmer briefly. Serve over rice.",
+    "photoQuery": "honey soy chicken"
   },
   {
     "id": "local-3",
@@ -47,7 +49,8 @@ const RECIPES = [
       "1 cup berries",
       "1/4 cup granola"
     ],
-    "instructions": "Divide yogurt between bowls and top with berries and granola."
+    "instructions": "Divide yogurt between bowls and top with berries and granola.",
+    "photoQuery": "yogurt berries bowl"
   },
   {
     "id": "local-4",
@@ -64,7 +67,8 @@ const RECIPES = [
       "1 cup cabbage",
       "2 tbsp salsa"
     ],
-    "instructions": "Dice potatoes, toss with oil and roast at 425°F until tender and crisp. Fill warm tortillas with potatoes, cabbage and salsa."
+    "instructions": "Dice potatoes, toss with oil and roast at 425°F until tender and crisp. Fill warm tortillas with potatoes, cabbage and salsa.",
+    "photoQuery": "potato tacos"
   },
   {
     "id": "local-5",
@@ -83,7 +87,8 @@ const RECIPES = [
       "1 tbsp oil",
       "1/4 tsp baking powder"
     ],
-    "instructions": "Mix in a large microwave-safe mug. Microwave in short intervals until the center is set and no wet batter remains. Cool before eating."
+    "instructions": "Mix in a large microwave-safe mug. Microwave in short intervals until the center is set and no wet batter remains. Cool before eating.",
+    "photoQuery": "chocolate mug cake"
   },
   {
     "id": "local-6",
@@ -101,7 +106,8 @@ const RECIPES = [
       "1/2 cup lettuce",
       "4 tbsp hummus"
     ],
-    "instructions": "Slice vegetables, spread hummus on tortillas, fill and roll."
+    "instructions": "Slice vegetables, spread hummus on tortillas, fill and roll.",
+    "photoQuery": "vegetable wrap sandwich"
   },
   {
     "id": "local-7",
@@ -117,7 +123,8 @@ const RECIPES = [
       "2 cups milk",
       "1 banana"
     ],
-    "instructions": "Simmer oats in milk until tender. Top with sliced banana."
+    "instructions": "Simmer oats in milk until tender. Top with sliced banana.",
+    "photoQuery": "banana oatmeal"
   },
   {
     "id": "local-8",
@@ -133,7 +140,8 @@ const RECIPES = [
       "1 avocado",
       "1 tsp lemon juice"
     ],
-    "instructions": "Toast bread. Mash avocado with lemon and spread on toast."
+    "instructions": "Toast bread. Mash avocado with lemon and spread on toast.",
+    "photoQuery": "avocado toast"
   },
   {
     "id": "local-9",
@@ -149,7 +157,8 @@ const RECIPES = [
       "1 tbsp butter",
       "2 slices toast"
     ],
-    "instructions": "Whisk eggs. Cook in butter over low heat until set. Serve with toast."
+    "instructions": "Whisk eggs. Cook in butter over low heat until set. Serve with toast.",
+    "photoQuery": "scrambled eggs"
   },
   {
     "id": "local-10",
@@ -166,7 +175,8 @@ const RECIPES = [
       "1 apple",
       "1 tsp cinnamon"
     ],
-    "instructions": "Simmer oats and diced apple until tender. Stir in cinnamon."
+    "instructions": "Simmer oats and diced apple until tender. Stir in cinnamon.",
+    "photoQuery": "apple cinnamon oatmeal"
   },
   {
     "id": "local-11",
@@ -182,7 +192,8 @@ const RECIPES = [
       "1 cup milk",
       "2 tbsp peanut butter"
     ],
-    "instructions": "Blend until smooth and serve immediately."
+    "instructions": "Blend until smooth and serve immediately.",
+    "photoQuery": "peanut butter smoothie"
   },
   {
     "id": "local-12",
@@ -198,7 +209,8 @@ const RECIPES = [
       "3 eggs",
       "1/2 cup cheese"
     ],
-    "instructions": "Scramble eggs until set. Place eggs and cheese inside tortillas and toast both sides."
+    "instructions": "Scramble eggs until set. Place eggs and cheese inside tortillas and toast both sides.",
+    "photoQuery": "breakfast quesadilla"
   },
   {
     "id": "local-13",
@@ -215,7 +227,8 @@ const RECIPES = [
       "100 g mozzarella",
       "6 basil leaves"
     ],
-    "instructions": "Slice tomato and mozzarella. Layer inside rolls with basil."
+    "instructions": "Slice tomato and mozzarella. Layer inside rolls with basil.",
+    "photoQuery": "caprese sandwich"
   },
   {
     "id": "local-14",
@@ -232,7 +245,8 @@ const RECIPES = [
       "1 tomato",
       "1 tbsp lemon juice"
     ],
-    "instructions": "Drain chickpeas. Chop vegetables and toss with lemon juice and oil."
+    "instructions": "Drain chickpeas. Chop vegetables and toss with lemon juice and oil.",
+    "photoQuery": "chickpea salad"
   },
   {
     "id": "local-15",
@@ -248,7 +262,8 @@ const RECIPES = [
       "2 tbsp mayonnaise",
       "4 slices bread"
     ],
-    "instructions": "Drain tuna and mix with mayonnaise. Spread on bread."
+    "instructions": "Drain tuna and mix with mayonnaise. Spread on bread.",
+    "photoQuery": "tuna sandwich"
   },
   {
     "id": "local-16",
@@ -264,7 +279,8 @@ const RECIPES = [
       "1 cup cooked rice",
       "1/2 cup salsa"
     ],
-    "instructions": "Drain beans and heat with rice. Top with salsa."
+    "instructions": "Drain beans and heat with rice. Top with salsa.",
+    "photoQuery": "black bean rice bowl"
   },
   {
     "id": "local-17",
@@ -280,7 +296,8 @@ const RECIPES = [
       "1 cup broth",
       "1/2 onion"
     ],
-    "instructions": "Sauté diced onion. Add tomatoes and broth, simmer 15 minutes and blend carefully."
+    "instructions": "Sauté diced onion. Add tomatoes and broth, simmer 15 minutes and blend carefully.",
+    "photoQuery": "tomato soup"
   },
   {
     "id": "local-18",
@@ -295,7 +312,8 @@ const RECIPES = [
       "2 tortillas",
       "1 cup shredded cheese"
     ],
-    "instructions": "Fill tortillas with cheese and toast in a skillet until melted."
+    "instructions": "Fill tortillas with cheese and toast in a skillet until melted.",
+    "photoQuery": "cheese quesadilla"
   },
   {
     "id": "local-19",
@@ -311,7 +329,8 @@ const RECIPES = [
       "1 lemon",
       "1 tbsp olive oil"
     ],
-    "instructions": "Season chicken with oil and lemon. Bake at 400°F until internal temperature reaches 165°F."
+    "instructions": "Season chicken with oil and lemon. Bake at 400°F until internal temperature reaches 165°F.",
+    "photoQuery": "lemon chicken"
   },
   {
     "id": "local-20",
@@ -328,7 +347,8 @@ const RECIPES = [
       "2 cloves garlic",
       "6 basil leaves"
     ],
-    "instructions": "Boil pasta. Sauté garlic and simmer tomatoes, then toss with pasta and basil."
+    "instructions": "Boil pasta. Sauté garlic and simmer tomatoes, then toss with pasta and basil.",
+    "photoQuery": "tomato basil pasta"
   },
   {
     "id": "local-21",
@@ -345,7 +365,8 @@ const RECIPES = [
       "2 eggs",
       "2 tbsp soy sauce"
     ],
-    "instructions": "Cook vegetables and scramble eggs until set. Add rice and soy sauce and heat thoroughly."
+    "instructions": "Cook vegetables and scramble eggs until set. Add rice and soy sauce and heat thoroughly.",
+    "photoQuery": "vegetable fried rice"
   },
   {
     "id": "local-22",
@@ -361,7 +382,8 @@ const RECIPES = [
       "1 lemon",
       "1 tbsp oil"
     ],
-    "instructions": "Season salmon and bake at 400°F until internal temperature reaches 145°F."
+    "instructions": "Season salmon and bake at 400°F until internal temperature reaches 145°F.",
+    "photoQuery": "baked salmon"
   },
   {
     "id": "local-23",
@@ -378,7 +400,8 @@ const RECIPES = [
       "1 onion",
       "1 tbsp chili powder"
     ],
-    "instructions": "Sauté onion, add drained beans, tomatoes and seasoning. Simmer 25 minutes."
+    "instructions": "Sauté onion, add drained beans, tomatoes and seasoning. Simmer 25 minutes.",
+    "photoQuery": "bean chili"
   },
   {
     "id": "local-24",
@@ -394,7 +417,8 @@ const RECIPES = [
       "2 buns",
       "2 lettuce leaves"
     ],
-    "instructions": "Shape patties and cook to 165°F. Serve on buns with lettuce."
+    "instructions": "Shape patties and cook to 165°F. Serve on buns with lettuce.",
+    "photoQuery": "turkey burger"
   },
   {
     "id": "local-25",
@@ -410,7 +434,8 @@ const RECIPES = [
       "1 bell pepper",
       "1 cup couscous"
     ],
-    "instructions": "Roast chopped vegetables at 425°F until tender. Prepare couscous as directed and combine."
+    "instructions": "Roast chopped vegetables at 425°F until tender. Prepare couscous as directed and combine.",
+    "photoQuery": "vegetable couscous"
   },
   {
     "id": "local-26",
@@ -427,7 +452,8 @@ const RECIPES = [
       "2 tbsp butter",
       "2 tbsp brown sugar"
     ],
-    "instructions": "Slice apples into a baking dish. Mix oats, butter and sugar and scatter over apples. Bake at 350°F until tender."
+    "instructions": "Slice apples into a baking dish. Mix oats, butter and sugar and scatter over apples. Bake at 350°F until tender.",
+    "photoQuery": "apple crumble"
   },
   {
     "id": "local-27",
@@ -442,7 +468,8 @@ const RECIPES = [
       "200 g strawberries",
       "100 g chocolate"
     ],
-    "instructions": "Wash and dry berries. Melt chocolate gently, dip berries and chill until set."
+    "instructions": "Wash and dry berries. Melt chocolate gently, dip berries and chill until set.",
+    "photoQuery": "chocolate covered strawberries"
   },
   {
     "id": "local-28",
@@ -457,7 +484,8 @@ const RECIPES = [
       "2 frozen bananas",
       "2 tbsp milk"
     ],
-    "instructions": "Blend frozen banana with milk until creamy. Serve immediately."
+    "instructions": "Blend frozen banana with milk until creamy. Serve immediately.",
+    "photoQuery": "banana ice cream"
   },
   {
     "id": "local-29",
@@ -474,7 +502,8 @@ const RECIPES = [
       "1 tbsp sugar",
       "1/2 tsp cinnamon"
     ],
-    "instructions": "Toast bread, spread butter and sprinkle cinnamon sugar."
+    "instructions": "Toast bread, spread butter and sprinkle cinnamon sugar.",
+    "photoQuery": "cinnamon toast"
   },
   {
     "id": "local-30",
@@ -490,7 +519,8 @@ const RECIPES = [
       "1/2 cup berries",
       "2 tbsp honey"
     ],
-    "instructions": "Layer yogurt and berries in glasses and drizzle with honey."
+    "instructions": "Layer yogurt and berries in glasses and drizzle with honey.",
+    "photoQuery": "yogurt parfait"
   },
   {
     "id": "local-31",
@@ -509,7 +539,8 @@ const RECIPES = [
       "2 cloves garlic"
     ],
     "instructions": "Cook pasta as directed. Season chicken and cook to 165°F. Sauté garlic, add cream and parmesan, simmer gently, and toss with pasta. Slice chicken over pasta.",
-    "restaurant": "Olive Garden"
+    "restaurant": "Olive Garden",
+    "photoQuery": "chicken alfredo"
   },
   {
     "id": "local-32",
@@ -529,7 +560,8 @@ const RECIPES = [
       "1 tsp cumin"
     ],
     "instructions": "Season chicken with cumin and cook to 165°F. Toss warm rice with lime juice. Divide rice, beans, sliced chicken and salsa between bowls.",
-    "restaurant": "Chipotle"
+    "restaurant": "Chipotle",
+    "photoQuery": "chicken burrito bowl"
   },
   {
     "id": "local-33",
@@ -548,7 +580,8 @@ const RECIPES = [
       "3 tbsp honey mustard"
     ],
     "instructions": "Cook bacon until crisp. Sauté mushrooms. Sear chicken, brush with honey mustard, top with mushrooms, bacon and cheese. Bake at 400°F until chicken reaches 165°F.",
-    "restaurant": "Outback Steakhouse"
+    "restaurant": "Outback Steakhouse",
+    "photoQuery": "alice springs chicken"
   },
   {
     "id": "local-34",
@@ -568,7 +601,8 @@ const RECIPES = [
       "oil for shallow frying"
     ],
     "instructions": "Dip chicken in beaten egg and seasoned flour. Shallow fry carefully until golden and chicken reaches 165°F. Drain and serve on buns with pickles.",
-    "restaurant": "Chick-fil-A"
+    "restaurant": "Chick-fil-A",
+    "photoQuery": "fried chicken sandwich"
   },
   {
     "id": "local-35",
@@ -588,7 +622,8 @@ const RECIPES = [
       "1/4 cup sour cream"
     ],
     "instructions": "Cook beef to 160°F and season. Layer beef, cheese, tostada, sour cream and lettuce on tortillas. Fold edges inward and toast seam-side down, then flip.",
-    "restaurant": "Taco Bell"
+    "restaurant": "Taco Bell",
+    "photoQuery": "crunchwrap"
   },
   {
     "id": "local-36",
@@ -608,7 +643,8 @@ const RECIPES = [
       "1 tsp ginger"
     ],
     "instructions": "Coat diced chicken in cornstarch and pan-fry until 165°F. Simmer juice, soy sauce, sugar and ginger until slightly thickened. Toss with chicken.",
-    "restaurant": "Panda Express"
+    "restaurant": "Panda Express",
+    "photoQuery": "orange chicken"
   },
   {
     "id": "local-37",
@@ -628,7 +664,8 @@ const RECIPES = [
       "1 tbsp melted butter"
     ],
     "instructions": "Whisk dry ingredients and wet ingredients separately, then combine gently. Cook small portions on a greased skillet until bubbles form, flip and cook through.",
-    "restaurant": "IHOP"
+    "restaurant": "IHOP",
+    "photoQuery": "buttermilk pancakes"
   },
   {
     "id": "local-38",
@@ -646,6 +683,7 @@ const RECIPES = [
       "1/2 tsp cinnamon"
     ],
     "instructions": "Warm rolls according to package directions. Whip butter with honey and cinnamon and serve alongside rolls.",
-    "restaurant": "Texas Roadhouse"
+    "restaurant": "Texas Roadhouse",
+    "photoQuery": "dinner rolls"
   }
 ];

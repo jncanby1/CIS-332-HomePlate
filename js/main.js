@@ -4,9 +4,31 @@ let favorites = {};
 try { favorites=JSON.parse(localStorage.getItem('homeplate-favorites-v2')||'{}') || {}; } catch {}
 let online=[], current=[];
 const grid=$('#recipe-grid'), saved=$('#favorites-grid'), random=$('#random-result');
-const images={pasta:'1473093295043-cdd812d0e601',chicken:'1532550907401-a500c9a57435',breakfast:'1488477181946-6428a0291777',tacos:'1551504734-5ee1c4a1479b',cake:'1578985545062-69928b1d9587',wrap:'1547592180-85f173990554'};
-function photo(r){ if(r.photo){try{const u=new URL(r.photo);if(u.protocol==='https:')return u.href;}catch{}} return images[r.image]?'https://images.unsplash.com/photo-'+images[r.image]+'?auto=format&fit=crop&w=900&q=80':''; }
-function card(r){const src=photo(r);return `<article class="recipe-card">${src?`<img src="${esc(src)}" alt="${esc(r.title)}" loading="lazy">`:''}<div class="recipe-body"><span class="eyebrow">${esc(r.category)} · ${esc(r.time)}</span><h3>${esc(r.title)}</h3>${r.restaurant?`<p class="pill">Inspired by ${esc(r.restaurant)}</p>`:''}<p>${esc(r.restaurant ? r.description.replace(/^An unofficial homemade take on a (.+) menu favorite\.$/, 'Enjoy a $1 menu favorite at home.') : r.description)}</p><span class="pill">${esc(r.level)}</span><p>${r.servings?'Servings: '+esc(r.servings):''}</p><button type="button" class="button" data-save="${esc(r.id)}" aria-pressed="${!!favorites[r.id]}">${favorites[r.id]?'♥ Saved':'♡ Save recipe'}</button><details style="margin-top:1rem"><summary>Ingredients and instructions</summary><ul>${r.ingredients.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p style="white-space:pre-line">${esc(r.instructions)}</p>${r.source?'<p>Recipe source: TheMealDB</p>':''}</details></div></article>`;}
+// Use recipe-specific Commons results and preserve photo credit links.
+const recipeById = new Map(RECIPES.map(r=>[r.id,r]));
+const photoCache = new Map();
+const placeholder = new URL(location.pathname.includes('/pages/')?'../images/recipes/placeholder.svg':'images/recipes/placeholder.svg',location.href).href;
+function photo(r){if(r.photo){try{const u=new URL(r.photo);if(u.protocol==='https:')return u.href;}catch{}}return placeholder;}
+function lookupPhoto(r){
+ const q=r.photoQuery||r.title;
+ if(!photoCache.has(q))photoCache.set(q,(async()=>{
+  const params=new URLSearchParams({action:'query',generator:'search',gsrsearch:q+' filetype:bitmap',gsrnamespace:'6',gsrlimit:'5',prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:'640',format:'json',origin:'*'});
+  const res=await fetch('https://commons.wikimedia.org/w/api.php?'+params);if(!res.ok)throw Error('Photo lookup failed');
+  const data=await res.json();const pages=Object.values(data.query?.pages||{}).sort((a,b)=>(a.index||99)-(b.index||99));
+  const words=q.toLowerCase().split(/\s+/).filter(x=>x.length>3); 
+  for(const page of pages){const info=page.imageinfo?.[0],m=info?.extmetadata||{},title=page.title.toLowerCase();const license=m.LicenseShortName?.value||'';if(!info?.thumburl||!info.descriptionurl||!words.every(w=>title.includes(w))||!/^(CC BY(?:-SA)?|CC0|Public domain)/i.test(license))continue;
+   const plain=v=>{const d=document.createElement('div');d.innerHTML=v||'';return d.textContent.trim();};
+   return {url:info.thumburl,credit:plain(m.Artist?.value)||'Wikimedia contributor',license,link:info.descriptionurl,licenseLink:m.LicenseUrl?.value||''};
+  }return null;
+ })().catch(()=>null));return photoCache.get(q);
+}
+const photoQueue=[];let photoActive=0;
+function pumpPhotos(){while(photoActive<4&&photoQueue.length){const img=photoQueue.shift();if(!img.isConnected)continue;photoActive++;(async()=>{const r=recipeById.get(img.dataset.recipePhoto);if(!r)return;const p=await lookupPhoto(r);if(!p||!img.isConnected)return;img.src=p.url;img.alt='Illustrative photo of '+r.title;const credit=img.nextElementSibling;if(credit){const a=document.createElement('a');a.href=p.link;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Photo: '+p.credit+' · '+p.license;credit.replaceChildren(a);if(p.licenseLink.startsWith('https://')){const l=document.createElement('a');l.href=p.licenseLink;l.textContent=' (license)';credit.append(l);}credit.hidden=false;}})().finally(()=>{photoActive--;pumpPhotos();});}}
+const photoObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){photoObserver.unobserve(entry.target);photoQueue.push(entry.target);}pumpPhotos();},{rootMargin:'250px'}):null;
+function setupPhotos(){document.querySelectorAll('img[data-recipe-photo]:not([data-photo-ready])').forEach(img=>{img.dataset.photoReady='1';img.addEventListener('error',()=>{if(img.src!==placeholder)img.src=placeholder;if(img.nextElementSibling)img.nextElementSibling.hidden=true;});if(recipeById.has(img.dataset.recipePhoto)){if(photoObserver)photoObserver.observe(img);else{photoQueue.push(img);pumpPhotos();}}});}
+new MutationObserver(setupPhotos).observe(document.body,{childList:true,subtree:true});
+const photoStyle=document.createElement('style');photoStyle.textContent='.recipe-card img[data-recipe-photo]{display:block;width:100%;height:220px;object-fit:cover;border-radius:14px 14px 0 0}.recipe-photo-credit{font-size:11px;padding:4px 12px;overflow-wrap:anywhere}.recipe-photo-credit[hidden]{display:none}';document.head.append(photoStyle);
+function card(r){const src=photo(r);return `<article class="recipe-card"><img data-recipe-photo="${esc(r.id)}" src="${esc(src)}" alt="${esc(r.title)}" loading="lazy" decoding="async"><small class="recipe-photo-credit" hidden></small><div class="recipe-body"><span class="eyebrow">${esc(r.category)} · ${esc(r.time)}</span><h3>${esc(r.title)}</h3>${r.restaurant?`<p class="pill">Inspired by ${esc(r.restaurant)}</p>`:''}<p>${esc(r.restaurant ? r.description.replace(/^An unofficial homemade take on a (.+) menu favorite\.$/, 'Enjoy a $1 menu favorite at home.') : r.description)}</p><span class="pill">${esc(r.level)}</span><p>${r.servings?'Servings: '+esc(r.servings):''}</p><button type="button" class="button" data-save="${esc(r.id)}" aria-pressed="${!!favorites[r.id]}">${favorites[r.id]?'♥ Saved':'♡ Save recipe'}</button><details style="margin-top:1rem"><summary>Ingredients and instructions</summary><ul>${r.ingredients.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p style="white-space:pre-line">${esc(r.instructions)}</p>${r.source?'<p>Recipe source: TheMealDB</p>':''}</details></div></article>`;}
 function render(){if(!grid)return;const brand=$('#restaurant-filter')?.value||'All';const term=($('#search')?.value||'').trim().toLowerCase(), cat=$('#category')?.value||'All', level=$('#difficulty')?.value||'All', max=Number($('#max-time')?.value||0);current=[...RECIPES,...online].filter(r=>(brand==='All'||r.restaurant===brand)&&(cat==='All'||r.category===cat)&&(level==='All'||r.level===level)&&(!max||(Number.isFinite(parseInt(r.time))&&parseInt(r.time)<=max))&&[r.title,r.description,r.restaurant||'',...r.ingredients].join(' ').toLowerCase().includes(term));grid.innerHTML=current.map(card).join('')||'<p>No matching recipes.</p>';}
 function renderSaved(){if(saved)saved.innerHTML=Object.values(favorites).map(card).join('')||'<p>No saved recipes yet. Browse recipes to add some!</p>';}
 const nav=$('.nav-links');if(nav&&!nav.querySelector('[data-favorites]')){const a=document.createElement('a');a.href=new URL(location.href).pathname.includes('/pages/')?'favorites.html':'pages/favorites.html';a.textContent='Favorites';a.dataset.favorites='true';nav.append(a);}
@@ -25,3 +47,5 @@ if(restaurant){
 // One disclaimer per page, in the existing footer.
 const footer=document.querySelector(".footer-inner") || document.querySelector("footer");
 if(footer && !footer.querySelector("[data-restaurant-disclaimer]")){const note=document.createElement("small");note.dataset.restaurantDisclaimer="true";note.textContent="Restaurant-inspired recipes are independently created and are not affiliated with or endorsed by the restaurants.";footer.append(note);}
+
+setupPhotos();
