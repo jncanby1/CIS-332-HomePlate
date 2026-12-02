@@ -499,7 +499,7 @@ const RECIPES = [
     "time": "35 min",
     "level": "Medium",
     "image": "",
-    "description": "An unofficial homemade take on a Olive Garden menu favorite.",
+    "description": "Enjoy a Olive Garden menu favorite at home.",
     "servings": 2,
     "ingredients": [
       "8 oz fettuccine",
@@ -518,7 +518,7 @@ const RECIPES = [
     "time": "30 min",
     "level": "Easy",
     "image": "",
-    "description": "An unofficial homemade take on a Chipotle menu favorite.",
+    "description": "Enjoy a Chipotle menu favorite at home.",
     "servings": 2,
     "ingredients": [
       "2 chicken breasts",
@@ -538,7 +538,7 @@ const RECIPES = [
     "time": "40 min",
     "level": "Medium",
     "image": "",
-    "description": "An unofficial homemade take on a Outback Steakhouse menu favorite.",
+    "description": "Enjoy a Outback Steakhouse menu favorite at home.",
     "servings": 2,
     "ingredients": [
       "2 chicken breasts",
@@ -557,7 +557,7 @@ const RECIPES = [
     "time": "35 min",
     "level": "Medium",
     "image": "",
-    "description": "An unofficial homemade take on a Chick-fil-A menu favorite.",
+    "description": "Enjoy a Chick-fil-A menu favorite at home.",
     "servings": 2,
     "ingredients": [
       "2 chicken breast cutlets",
@@ -577,7 +577,7 @@ const RECIPES = [
     "time": "30 min",
     "level": "Easy",
     "image": "",
-    "description": "An unofficial homemade take on a Taco Bell menu favorite.",
+    "description": "Enjoy a Taco Bell menu favorite at home.",
     "servings": 2,
     "ingredients": [
       "8 oz ground beef",
@@ -597,7 +597,7 @@ const RECIPES = [
     "time": "35 min",
     "level": "Medium",
     "image": "",
-    "description": "An unofficial homemade take on a Panda Express menu favorite.",
+    "description": "Enjoy a Panda Express menu favorite at home.",
     "servings": 2,
     "ingredients": [
       "2 chicken breasts",
@@ -617,7 +617,7 @@ const RECIPES = [
     "time": "20 min",
     "level": "Easy",
     "image": "",
-    "description": "An unofficial homemade take on a IHOP menu favorite.",
+    "description": "Enjoy a IHOP menu favorite at home.",
     "servings": 2,
     "ingredients": [
       "1 cup flour",
@@ -637,7 +637,7 @@ const RECIPES = [
     "time": "15 min",
     "level": "Easy",
     "image": "",
-    "description": "An unofficial homemade take on a Texas Roadhouse menu favorite.",
+    "description": "Enjoy a Texas Roadhouse menu favorite at home.",
     "servings": 2,
     "ingredients": [
       "4 fully baked dinner rolls",
