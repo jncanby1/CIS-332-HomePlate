@@ -12,19 +12,29 @@ function photo(r){if(r.photo){try{const u=new URL(r.photo);if(u.protocol==='http
 // Select an illustrative food photograph from title-based search results.
 const broadPhotoTerms = ['pasta cream sauce','chicken rice','yogurt berries','tacos','chocolate cake','vegetable wrap','oatmeal','avocado toast','scrambled eggs','oatmeal','smoothie','quesadilla','caprese sandwich','chickpea salad','tuna sandwich','rice beans','tomato soup','quesadilla','roast chicken','pasta tomato','fried rice','salmon cooked','chili beans','burger','couscous','apple crumble','chocolate strawberries','ice cream','toast','yogurt parfait','fettuccine alfredo','burrito bowl','chicken bacon cheese','chicken sandwich','tortilla wrap','orange chicken','pancakes','bread rolls'];
 async function searchPhotos(q){
- const params=new URLSearchParams({action:'query',generator:'search',gsrsearch:q+' filetype:bitmap',gsrnamespace:'6',gsrlimit:'12',prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:'640',format:'json',origin:'*'});
+ const params=new URLSearchParams({action:'query',generator:'search',gsrsearch:q+' filetype:bitmap',gsrnamespace:'6',gsrlimit:'24',prop:'imageinfo',iiprop:'url|size|extmetadata',iiurlwidth:'960',format:'json',origin:'*'});
  const res=await fetch('https://commons.wikimedia.org/w/api.php?'+params);if(!res.ok)return [];
  const data=await res.json();const pages=Object.values(data.query?.pages||{}).sort((a,b)=>(a.index||99)-(b.index||99));
  const plain=v=>{const d=document.createElement('div');d.innerHTML=v||'';return d.textContent.trim();};
- return pages.flatMap(page=>{const info=page.imageinfo?.[0],m=info?.extmetadata||{},license=m.LicenseShortName?.value||'';if(!info?.thumburl||!info.descriptionurl||!/^(CC BY(?:-SA)?|CC0|Public domain)/i.test(license))return [];return [{url:info.thumburl,credit:plain(m.Artist?.value)||'Wikimedia contributor',license,link:info.descriptionurl,licenseLink:m.LicenseUrl?.value||''}];});
+ return pages.flatMap(page=>{const info=page.imageinfo?.[0],m=info?.extmetadata||{},license=m.LicenseShortName?.value||'';if(!info?.thumburl||!info.descriptionurl||!/^(CC BY(?:-SA)?|CC0|Public domain)/i.test(license))return [];return [{title:page.title||'',width:info.width||0,height:info.height||0,rank:page.index||99,url:info.thumburl,credit:plain(m.Artist?.value)||'Wikimedia contributor',license,link:info.descriptionurl,licenseLink:m.LicenseUrl?.value||''}];});
+}
+// Prefer high-resolution, dish-specific, professionally composed food photos.
+const photoWords = q => q.toLowerCase().match(/[a-z0-9]+/g)||[];
+function photoScore(p,q){
+ const title=p.title.toLowerCase(), words=photoWords(q).filter(w=>w.length>2), ratio=p.width/Math.max(1,p.height);
+ const coverage=words.filter(w=>title.includes(w)).length/Math.max(1,words.length);
+ if(/\b(logo|menu|diagram|drawing|illustration|packaging|uncooked|raw|map|icon|screenshot)\b/i.test(title))return -1000;
+ return coverage*45 + Math.max(0,24-p.rank)*0.5 + (p.width>=1200&&p.height>=700?12:0) + (ratio>=1.1&&ratio<=2?8:0) + (/\b(plated|plate|restaurant|close.up|served|food photography|dish)\b/i.test(title)?8:0) - (/\b(buffet|festival|market|factory)\b/i.test(title)?12:0);
 }
 function lookupPhoto(r){
- const q=r.title;
+ const q=r.title, key='homeplate-premium-photo-v1:'+r.id;
  if(!photoCache.has(q))photoCache.set(q,(async()=>{
+  try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved?.url?.startsWith('https://upload.wikimedia.org/')&&saved?.link?.startsWith('https://commons.wikimedia.org/'))return saved;}catch{}
   const fallback=broadPhotoTerms[RECIPES.findIndex(x=>x.id===r.id)];
-  for(const term of [...new Set([q,r.photoQuery,fallback].filter(Boolean))]){
+  for(const term of [...new Set([r.photoQuery,q,fallback].filter(Boolean))]){
    const matches=await searchPhotos(term).catch(()=>[]);
-   if(matches.length){const top=matches.slice(0,3);return top[Math.floor(Math.random()*top.length)];}
+   const ranked=matches.map(p=>({...p,score:photoScore(p,term)})).filter(p=>p.score>0).sort((a,b)=>b.score-a.score||a.title.localeCompare(b.title));
+   if(ranked.length){const best=ranked[0];try{localStorage.setItem(key,JSON.stringify(best));}catch{}return best;}
   }return null;
  })().catch(()=>null));return photoCache.get(q);
 }
@@ -33,7 +43,7 @@ function pumpPhotos(){while(photoActive<4&&photoQueue.length){const img=photoQue
 const photoObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){photoObserver.unobserve(entry.target);photoQueue.push(entry.target);}pumpPhotos();},{rootMargin:'250px'}):null;
 function setupPhotos(){document.querySelectorAll('img[data-recipe-photo]:not([data-photo-ready])').forEach(img=>{img.dataset.photoReady='1';img.addEventListener('error',()=>{if(img.src!==placeholder)img.src=placeholder;if(img.nextElementSibling)img.nextElementSibling.hidden=true;});if(recipeById.has(img.dataset.recipePhoto)){if(photoObserver)photoObserver.observe(img);else{photoQueue.push(img);pumpPhotos();}}});}
 new MutationObserver(setupPhotos).observe(document.body,{childList:true,subtree:true});
-const photoStyle=document.createElement('style');photoStyle.textContent='.recipe-card img[data-recipe-photo]{display:block;width:100%;height:220px;object-fit:cover;border-radius:14px 14px 0 0}.recipe-photo-credit{font-size:11px;padding:4px 12px;overflow-wrap:anywhere}.recipe-photo-credit[hidden]{display:none}';document.head.append(photoStyle);
+const photoStyle=document.createElement('style');photoStyle.textContent='.recipe-card img[data-recipe-photo]{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center;border-radius:14px 14px 0 0}.recipe-photo-credit{font-size:11px;padding:4px 12px;overflow-wrap:anywhere}.recipe-photo-credit[hidden]{display:none}';document.head.append(photoStyle);
 function card(r){const src=photo(r);return `<article class="recipe-card"><img data-recipe-photo="${esc(r.id)}" src="${esc(src)}" alt="${esc(r.title)}" loading="lazy" decoding="async"><small class="recipe-photo-credit" hidden></small><div class="recipe-body"><span class="eyebrow">${esc(r.category)} · ${esc(r.time)}</span><h3>${esc(r.title)}</h3>${r.restaurant?`<p class="pill">Inspired by ${esc(r.restaurant)}</p>`:''}<p>${esc(r.restaurant ? r.description.replace(/^An unofficial homemade take on a (.+) menu favorite\.$/, 'Enjoy a $1 menu favorite at home.') : r.description)}</p><span class="pill">${esc(r.level)}</span><p>${r.servings?'Servings: '+esc(r.servings):''}</p><button type="button" class="button" data-save="${esc(r.id)}" aria-pressed="${!!favorites[r.id]}">${favorites[r.id]?'♥ Saved':'♡ Save recipe'}</button><details style="margin-top:1rem"><summary>Ingredients and instructions</summary><ul>${r.ingredients.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p style="white-space:pre-line">${esc(r.instructions)}</p>${r.source?'<p>Recipe source: TheMealDB</p>':''}</details></div></article>`;}
 function render(){if(!grid)return;const brand=$('#restaurant-filter')?.value||'All';const term=($('#search')?.value||'').trim().toLowerCase(), cat=$('#category')?.value||'All', level=$('#difficulty')?.value||'All', max=Number($('#max-time')?.value||0);current=[...RECIPES,...online].filter(r=>(brand==='All'||r.restaurant===brand)&&(cat==='All'||r.category===cat)&&(level==='All'||r.level===level)&&(!max||(Number.isFinite(parseInt(r.time))&&parseInt(r.time)<=max))&&[r.title,r.description,r.restaurant||'',...r.ingredients].join(' ').toLowerCase().includes(term));grid.innerHTML=current.map(card).join('')||'<p>No matching recipes.</p>';}
 function renderSaved(){if(saved)saved.innerHTML=Object.values(favorites).map(card).join('')||'<p>No saved recipes yet. Browse recipes to add some!</p>';}
