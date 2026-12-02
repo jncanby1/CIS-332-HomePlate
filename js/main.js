@@ -9,16 +9,22 @@ const recipeById = new Map(RECIPES.map(r=>[r.id,r]));
 const photoCache = new Map();
 const placeholder = new URL(location.pathname.includes('/pages/')?'../images/recipes/placeholder.svg':'images/recipes/placeholder.svg',location.href).href;
 function photo(r){if(r.photo){try{const u=new URL(r.photo);if(u.protocol==='https:')return u.href;}catch{}}return placeholder;}
+// Select an illustrative food photograph from title-based search results.
+const broadPhotoTerms = ['pasta cream sauce','chicken rice','yogurt berries','tacos','chocolate cake','vegetable wrap','oatmeal','avocado toast','scrambled eggs','oatmeal','smoothie','quesadilla','caprese sandwich','chickpea salad','tuna sandwich','rice beans','tomato soup','quesadilla','roast chicken','pasta tomato','fried rice','salmon cooked','chili beans','burger','couscous','apple crumble','chocolate strawberries','ice cream','toast','yogurt parfait','fettuccine alfredo','burrito bowl','chicken bacon cheese','chicken sandwich','tortilla wrap','orange chicken','pancakes','bread rolls'];
+async function searchPhotos(q){
+ const params=new URLSearchParams({action:'query',generator:'search',gsrsearch:q+' filetype:bitmap',gsrnamespace:'6',gsrlimit:'12',prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:'640',format:'json',origin:'*'});
+ const res=await fetch('https://commons.wikimedia.org/w/api.php?'+params);if(!res.ok)return [];
+ const data=await res.json();const pages=Object.values(data.query?.pages||{}).sort((a,b)=>(a.index||99)-(b.index||99));
+ const plain=v=>{const d=document.createElement('div');d.innerHTML=v||'';return d.textContent.trim();};
+ return pages.flatMap(page=>{const info=page.imageinfo?.[0],m=info?.extmetadata||{},license=m.LicenseShortName?.value||'';if(!info?.thumburl||!info.descriptionurl||!/^(CC BY(?:-SA)?|CC0|Public domain)/i.test(license))return [];return [{url:info.thumburl,credit:plain(m.Artist?.value)||'Wikimedia contributor',license,link:info.descriptionurl,licenseLink:m.LicenseUrl?.value||''}];});
+}
 function lookupPhoto(r){
- const q=r.photoQuery||r.title;
+ const q=r.title;
  if(!photoCache.has(q))photoCache.set(q,(async()=>{
-  const params=new URLSearchParams({action:'query',generator:'search',gsrsearch:q+' filetype:bitmap',gsrnamespace:'6',gsrlimit:'5',prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:'640',format:'json',origin:'*'});
-  const res=await fetch('https://commons.wikimedia.org/w/api.php?'+params);if(!res.ok)throw Error('Photo lookup failed');
-  const data=await res.json();const pages=Object.values(data.query?.pages||{}).sort((a,b)=>(a.index||99)-(b.index||99));
-  const words=q.toLowerCase().split(/\s+/).filter(x=>x.length>3); 
-  for(const page of pages){const info=page.imageinfo?.[0],m=info?.extmetadata||{},title=page.title.toLowerCase();const license=m.LicenseShortName?.value||'';if(!info?.thumburl||!info.descriptionurl||!words.every(w=>title.includes(w))||!/^(CC BY(?:-SA)?|CC0|Public domain)/i.test(license))continue;
-   const plain=v=>{const d=document.createElement('div');d.innerHTML=v||'';return d.textContent.trim();};
-   return {url:info.thumburl,credit:plain(m.Artist?.value)||'Wikimedia contributor',license,link:info.descriptionurl,licenseLink:m.LicenseUrl?.value||''};
+  const fallback=broadPhotoTerms[RECIPES.findIndex(x=>x.id===r.id)];
+  for(const term of [...new Set([q,r.photoQuery,fallback].filter(Boolean))]){
+   const matches=await searchPhotos(term).catch(()=>[]);
+   if(matches.length){const top=matches.slice(0,3);return top[Math.floor(Math.random()*top.length)];}
   }return null;
  })().catch(()=>null));return photoCache.get(q);
 }
