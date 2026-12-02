@@ -14,7 +14,7 @@ const RECIPES = [
       "120 ml cream",
       "40 g parmesan"
     ],
-    "instructions": "Boil pasta as directed. Saut\u00e9 garlic in a little oil, add cream and parmesan, then toss with drained pasta."
+    "instructions": "Boil pasta as directed. Sauté garlic in a little oil, add cream and parmesan, then toss with drained pasta."
   },
   {
     "id": "local-2",
@@ -31,7 +31,7 @@ const RECIPES = [
       "1 tbsp honey",
       "1 cup cooked rice"
     ],
-    "instructions": "Dice chicken and cook in a skillet to 165\u00b0F. Add honey and soy sauce and simmer briefly. Serve over rice."
+    "instructions": "Dice chicken and cook in a skillet to 165°F. Add honey and soy sauce and simmer briefly. Serve over rice."
   },
   {
     "id": "local-3",
@@ -64,7 +64,7 @@ const RECIPES = [
       "1 cup cabbage",
       "2 tbsp salsa"
     ],
-    "instructions": "Dice potatoes, toss with oil and roast at 425\u00b0F until tender and crisp. Fill warm tortillas with potatoes, cabbage and salsa."
+    "instructions": "Dice potatoes, toss with oil and roast at 425°F until tender and crisp. Fill warm tortillas with potatoes, cabbage and salsa."
   },
   {
     "id": "local-5",
@@ -280,7 +280,7 @@ const RECIPES = [
       "1 cup broth",
       "1/2 onion"
     ],
-    "instructions": "Saut\u00e9 diced onion. Add tomatoes and broth, simmer 15 minutes and blend carefully."
+    "instructions": "Sauté diced onion. Add tomatoes and broth, simmer 15 minutes and blend carefully."
   },
   {
     "id": "local-18",
@@ -311,7 +311,7 @@ const RECIPES = [
       "1 lemon",
       "1 tbsp olive oil"
     ],
-    "instructions": "Season chicken with oil and lemon. Bake at 400\u00b0F until internal temperature reaches 165\u00b0F."
+    "instructions": "Season chicken with oil and lemon. Bake at 400°F until internal temperature reaches 165°F."
   },
   {
     "id": "local-20",
@@ -328,7 +328,7 @@ const RECIPES = [
       "2 cloves garlic",
       "6 basil leaves"
     ],
-    "instructions": "Boil pasta. Saut\u00e9 garlic and simmer tomatoes, then toss with pasta and basil."
+    "instructions": "Boil pasta. Sauté garlic and simmer tomatoes, then toss with pasta and basil."
   },
   {
     "id": "local-21",
@@ -361,7 +361,7 @@ const RECIPES = [
       "1 lemon",
       "1 tbsp oil"
     ],
-    "instructions": "Season salmon and bake at 400\u00b0F until internal temperature reaches 145\u00b0F."
+    "instructions": "Season salmon and bake at 400°F until internal temperature reaches 145°F."
   },
   {
     "id": "local-23",
@@ -378,7 +378,7 @@ const RECIPES = [
       "1 onion",
       "1 tbsp chili powder"
     ],
-    "instructions": "Saut\u00e9 onion, add drained beans, tomatoes and seasoning. Simmer 25 minutes."
+    "instructions": "Sauté onion, add drained beans, tomatoes and seasoning. Simmer 25 minutes."
   },
   {
     "id": "local-24",
@@ -394,7 +394,7 @@ const RECIPES = [
       "2 buns",
       "2 lettuce leaves"
     ],
-    "instructions": "Shape patties and cook to 165\u00b0F. Serve on buns with lettuce."
+    "instructions": "Shape patties and cook to 165°F. Serve on buns with lettuce."
   },
   {
     "id": "local-25",
@@ -410,7 +410,7 @@ const RECIPES = [
       "1 bell pepper",
       "1 cup couscous"
     ],
-    "instructions": "Roast chopped vegetables at 425\u00b0F until tender. Prepare couscous as directed and combine."
+    "instructions": "Roast chopped vegetables at 425°F until tender. Prepare couscous as directed and combine."
   },
   {
     "id": "local-26",
@@ -427,7 +427,7 @@ const RECIPES = [
       "2 tbsp butter",
       "2 tbsp brown sugar"
     ],
-    "instructions": "Slice apples into a baking dish. Mix oats, butter and sugar and scatter over apples. Bake at 350\u00b0F until tender."
+    "instructions": "Slice apples into a baking dish. Mix oats, butter and sugar and scatter over apples. Bake at 350°F until tender."
   },
   {
     "id": "local-27",
@@ -491,5 +491,161 @@ const RECIPES = [
       "2 tbsp honey"
     ],
     "instructions": "Layer yogurt and berries in glasses and drizzle with honey."
+  },
+  {
+    "id": "local-31",
+    "title": "Chicken Alfredo",
+    "category": "Dinner",
+    "time": "35 min",
+    "level": "Medium",
+    "image": "",
+    "description": "An unofficial homemade take on a Olive Garden menu favorite.",
+    "servings": 2,
+    "ingredients": [
+      "8 oz fettuccine",
+      "2 chicken breasts",
+      "1 cup heavy cream",
+      "1/2 cup parmesan",
+      "2 cloves garlic"
+    ],
+    "instructions": "Cook pasta as directed. Season chicken and cook to 165°F. Sauté garlic, add cream and parmesan, simmer gently, and toss with pasta. Slice chicken over pasta.",
+    "restaurant": "Olive Garden"
+  },
+  {
+    "id": "local-32",
+    "title": "Chicken Burrito Bowl",
+    "category": "Lunch",
+    "time": "30 min",
+    "level": "Easy",
+    "image": "",
+    "description": "An unofficial homemade take on a Chipotle menu favorite.",
+    "servings": 2,
+    "ingredients": [
+      "2 chicken breasts",
+      "1 cup cooked rice",
+      "1 cup black beans",
+      "1/2 cup salsa",
+      "1 lime",
+      "1 tsp cumin"
+    ],
+    "instructions": "Season chicken with cumin and cook to 165°F. Toss warm rice with lime juice. Divide rice, beans, sliced chicken and salsa between bowls.",
+    "restaurant": "Chipotle"
+  },
+  {
+    "id": "local-33",
+    "title": "Alice Springs-Style Chicken",
+    "category": "Dinner",
+    "time": "40 min",
+    "level": "Medium",
+    "image": "",
+    "description": "An unofficial homemade take on a Outback Steakhouse menu favorite.",
+    "servings": 2,
+    "ingredients": [
+      "2 chicken breasts",
+      "4 slices bacon",
+      "1 cup sliced mushrooms",
+      "1/2 cup shredded cheese",
+      "3 tbsp honey mustard"
+    ],
+    "instructions": "Cook bacon until crisp. Sauté mushrooms. Sear chicken, brush with honey mustard, top with mushrooms, bacon and cheese. Bake at 400°F until chicken reaches 165°F.",
+    "restaurant": "Outback Steakhouse"
+  },
+  {
+    "id": "local-34",
+    "title": "Crispy Chicken Sandwich",
+    "category": "Lunch",
+    "time": "35 min",
+    "level": "Medium",
+    "image": "",
+    "description": "An unofficial homemade take on a Chick-fil-A menu favorite.",
+    "servings": 2,
+    "ingredients": [
+      "2 chicken breast cutlets",
+      "1/2 cup flour",
+      "1 egg",
+      "2 buns",
+      "pickle slices",
+      "oil for shallow frying"
+    ],
+    "instructions": "Dip chicken in beaten egg and seasoned flour. Shallow fry carefully until golden and chicken reaches 165°F. Drain and serve on buns with pickles.",
+    "restaurant": "Chick-fil-A"
+  },
+  {
+    "id": "local-35",
+    "title": "Crunchwrap-Style Beef Wrap",
+    "category": "Dinner",
+    "time": "30 min",
+    "level": "Easy",
+    "image": "",
+    "description": "An unofficial homemade take on a Taco Bell menu favorite.",
+    "servings": 2,
+    "ingredients": [
+      "8 oz ground beef",
+      "2 large flour tortillas",
+      "2 tostada shells",
+      "1/2 cup shredded cheese",
+      "1 cup lettuce",
+      "1/4 cup sour cream"
+    ],
+    "instructions": "Cook beef to 160°F and season. Layer beef, cheese, tostada, sour cream and lettuce on tortillas. Fold edges inward and toast seam-side down, then flip.",
+    "restaurant": "Taco Bell"
+  },
+  {
+    "id": "local-36",
+    "title": "Orange Chicken",
+    "category": "Dinner",
+    "time": "35 min",
+    "level": "Medium",
+    "image": "",
+    "description": "An unofficial homemade take on a Panda Express menu favorite.",
+    "servings": 2,
+    "ingredients": [
+      "2 chicken breasts",
+      "1/3 cup cornstarch",
+      "1/2 cup orange juice",
+      "2 tbsp soy sauce",
+      "1 tbsp sugar",
+      "1 tsp ginger"
+    ],
+    "instructions": "Coat diced chicken in cornstarch and pan-fry until 165°F. Simmer juice, soy sauce, sugar and ginger until slightly thickened. Toss with chicken.",
+    "restaurant": "Panda Express"
+  },
+  {
+    "id": "local-37",
+    "title": "Buttermilk Pancakes",
+    "category": "Breakfast",
+    "time": "20 min",
+    "level": "Easy",
+    "image": "",
+    "description": "An unofficial homemade take on a IHOP menu favorite.",
+    "servings": 2,
+    "ingredients": [
+      "1 cup flour",
+      "1 tsp baking powder",
+      "1/4 tsp baking soda",
+      "1 cup buttermilk",
+      "1 egg",
+      "1 tbsp melted butter"
+    ],
+    "instructions": "Whisk dry ingredients and wet ingredients separately, then combine gently. Cook small portions on a greased skillet until bubbles form, flip and cook through.",
+    "restaurant": "IHOP"
+  },
+  {
+    "id": "local-38",
+    "title": "Cinnamon Honey Butter Rolls",
+    "category": "Lunch",
+    "time": "15 min",
+    "level": "Easy",
+    "image": "",
+    "description": "An unofficial homemade take on a Texas Roadhouse menu favorite.",
+    "servings": 2,
+    "ingredients": [
+      "4 fully baked dinner rolls",
+      "4 tbsp softened butter",
+      "1 tbsp honey",
+      "1/2 tsp cinnamon"
+    ],
+    "instructions": "Warm rolls according to package directions. Whip butter with honey and cinnamon and serve alongside rolls.",
+    "restaurant": "Texas Roadhouse"
   }
 ];
